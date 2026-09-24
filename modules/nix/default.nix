@@ -847,7 +847,7 @@ in
     ];
 
     # Set up the environment variables for running Nix.
-    environment.variables = cfg.envVars // { NIX_PATH = cfg.nixPath; };
+    environment.variables = { NIX_PATH = cfg.nixPath; };
 
     environment.extraInit = mkIf cfg.channel.enable ''
       if [ -e "$HOME/.nix-defexpr/channels" ]; then
